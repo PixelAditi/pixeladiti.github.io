@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aditi Bhatt — portfolio wireframe</title>
+<style>
+  * { box-sizing: border-box }
+  :root { --paper: #fffff2; --ink: #3f3e3e; --muted: rgba(63, 62, 62, .55); --line: rgba(0, 0, 0, .15); --wash: rgba(0, 0, 0, .05); --sage: #86a96a }
+  body { margin: 0; background: #f2f2e9; color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line) }
+  button { color: inherit; font: inherit; text-transform: inherit; cursor: pointer }
+  a:focus-visible, button:focus-visible, .scroller:focus-visible, .timeline:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 12px }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px max(16px, calc((100% - 1180px) / 2)); border-bottom: 1px solid var(--line); background: #f2f2e9; text-transform: none }
+  .controls p { margin: 0; color: var(--muted); font-size: 13px }
+  .pill { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 24px; background: transparent; white-space: nowrap }
+  .pill[aria-pressed=true], .pill:hover { background: var(--wash) }
+  .page { position: relative; width: min(1180px, calc(100% - 24px)); margin: 18px auto 40px; padding: 2.4em 4.5% 3em; background: var(--paper); overflow: hidden; container-type: inline-size }
+  .page.phone { max-width: 390px; padding-inline: 22px }
+  .site-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 4.5em }
+  .site-head nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; text-transform: lowercase }
+  .site-head a, .site-head span { border: 0 }
+  h2 { margin: 0; font-weight: 400; font-size: clamp(32px, 4.6cqw, 52px); line-height: 1.05; letter-spacing: -.015em }
+  section { position: relative; margin-bottom: 5.5em }
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 6%; align-items: center }
+  .hero h1 { margin: 0 0 .45em; font-weight: 400; font-size: clamp(46px, 7cqw, 86px); line-height: .98; letter-spacing: -.025em }
+  .hero p { max-width: 32ch; margin: 0 0 1.6em; font-size: 19px; line-height: 1.45 }
+  .tile { position: relative; overflow: hidden; border-radius: 12px; background: var(--wash) }
+  .tile span { position: absolute; left: 14px; bottom: 11px; color: rgba(40, 40, 40, .55); font-size: 12px }
+  .feature { aspect-ratio: 1.35; background: linear-gradient(180deg, #ecdccf 0%, #d8c7c0 45%, #a9bfc2 100%) }
+  .feature::after { content: ""; position: absolute; width: 34%; height: 22%; left: 34%; top: 34%; border-radius: 50%; background: radial-gradient(circle, rgba(63, 62, 62, .45) 1px, transparent 1.5px) 0 0 / 7px 7px; transform: rotate(-12deg) }
+  .row-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 1.15em }
+  .row-head p { margin: .45em 0 0; color: var(--muted) }
+  .arrows { display: flex; gap: 6px }
+  .arrows button { width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent }
+  .arrows button:hover { background: var(--wash) }
+  .design-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.15em }
+  .design-filters .pill[aria-pressed=true] { background: var(--ink); color: var(--paper) }
+  .design .arrows button:disabled { opacity: .4; cursor: default }
+  .design .scroller[hidden] { display: none }
+  .filter-status { margin: 0 }
+  .scroller { display: flex; gap: 22px; overflow-x: auto; padding: 2px 2px 16px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+  .card { flex: 0 0 auto; margin: 0; scroll-snap-align: start }
+  .card-link { border: 0 }
+  .card-link figure { margin: 0 }
+  .card-link .card-title { text-decoration: underline; text-underline-offset: .2em }
+  .card-link:focus-visible { outline-offset: -2px }
+  .card .tile { aspect-ratio: 1 }
+  .card figcaption { margin-top: .85em; font-size: 16px; line-height: 1.35 }
+  .card small { display: block; margin-top: 2px; color: var(--muted); font-size: 15px }
+  .design .card { width: 420px }
+  .design .tile { aspect-ratio: 1.4 }
+  .design .tile img { display: block; width: 100%; height: 100%; object-fit: contain }
+  .write .card { width: 270px }
+  .photo .card { width: 210px }
+  .draw .card { width: 330px }
+  .draw .tile { aspect-ratio: 1.4 }
+  .t1 { background: linear-gradient(145deg, #e7dccb, #cdbfa7) }
+  .t2 { background: linear-gradient(180deg, #e9d8cd, #b9cbd0) }
+  .t3 { background: linear-gradient(150deg, #d4dfc8, #9db18c) }
+  .t4 { background: linear-gradient(165deg, #dfdae6, #b9b4c8) }
+  .t5 { background: #2f2f2c }
+  .t5 span { color: rgba(255, 255, 242, .65) }
+  .paper-tile { border: 1px solid rgba(0, 0, 0, .1); background: var(--paper) }
+  .paper-tile::before { content: ""; position: absolute; inset: 18px 18px 48px; background: repeating-linear-gradient(var(--paper) 0 13px, rgba(63, 62, 62, .16) 13px 14px) }
+  .paper-tile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to top, var(--paper), rgba(255, 255, 242, 0)) }
+  .paper-tile span { z-index: 1 }
+  .sketch { background: #f7f2e3; border: 1px solid rgba(0, 0, 0, .08) }
+  .sketch::before { content: ""; position: absolute; inset: 24% 18%; border: 1.5px solid rgba(63, 62, 62, .45); border-radius: 48% 52% 42% 58%; transform: rotate(-7deg) }
+  .timeline { overflow-x: auto; padding: 1.6em; border-radius: 12px; background: var(--wash) }
+  .timeline-inner { min-width: 800px }
+  .years, .track { display: grid; grid-template-columns: 126px repeat(4, 1fr); gap: 8px; align-items: center }
+  .years { margin-bottom: 12px; color: var(--muted); font-size: 13px }
+  .track { margin-bottom: 8px }
+  .track b { color: var(--muted); font-weight: 400; font-size: 13px }
+  .track span { min-height: 34px; padding: 7px 12px; border-radius: 24px; background: rgba(255, 255, 242, .82); font-size: 13px }
+  .track .gap { background: transparent }
+  .track .span2 { grid-column: span 2 }
+  .split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 7% }
+  .split h2 { margin-bottom: .45em }
+  .books { display: grid; grid-template-columns: repeat(8, 1fr); grid-auto-rows: 40px; grid-auto-flow: dense; gap: 7px; padding: 12px; border-radius: 12px; background: var(--wash) }
+  .books span { border-radius: 5px; background: #d5c8b4 }
+  .books span:nth-child(5n + 1) { background: #b9cbd0 } .books span:nth-child(5n + 2) { background: #cfd8c6 } .books span:nth-child(5n + 3) { background: #e4c8bd } .books span:nth-child(5n + 4) { background: #2f2f2c }
+  .w2 { grid-column: span 2 } .h2 { grid-row: span 2 } .h3 { grid-row: span 3 }
+  .caption { margin: .75em 0 0; color: var(--muted) }
+  .tracks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none }
+  .tracks li { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 12px }
+  .tracks .now { background: var(--wash) }
+  .play { flex: 0 0 auto; width: 40px; height: 40px; padding: 0 0 0 3px; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 11px }
+  .tracks small { display: block; color: var(--muted); font-size: 14px }
+  footer { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; overflow: hidden; padding: 2.4em; border-radius: 12px; background: var(--wash) }
+  footer h2 { position: relative; z-index: 1; max-width: 14ch }
+  address { position: relative; z-index: 1; display: grid; gap: 6px; font-style: normal; font-size: 17px }
+  .blob { position: absolute; z-index: 0; width: 330px; right: -70px; bottom: -125px; opacity: .9 }
+  @container (max-width: 640px) {
+    .site-head { margin-bottom: 3em }
+    .site-head nav { display: none }
+    .hero, .split { grid-template-columns: 1fr }
+    .hero { gap: 2em }
+    .hero p { font-size: 17px }
+    section { margin-bottom: 4.2em }
+    .arrows { display: none }
+    .design .card { width: 95% }
+    .design .tile { aspect-ratio: 1.25 }
+    .write .card { width: 76% }
+    .photo .card { width: 58% }
+    .draw .card { width: 82% }
+    .row-head { align-items: start; flex-direction: column; gap: 12px }
+    footer { padding: 1.6em }
+    .blob { width: 230px; right: -80px; bottom: -110px }
+  }
+</style>
+</head>
+<body>
+<header class="controls">
+  <p>Wireframe using Laurel Schwulst’s visual mood: warm paper, quiet type, rounded image tiles, and an organic accent.</p>
+  <button class="pill" id="size" type="button" aria-pressed="false">Phone width</button>
+</header>
+
+<main class="page" id="page">
+  <header class="site-head">
+    <a href="#">aditi bhatt</a>
+    <nav aria-label="Wireframe navigation"><a href="#design-title">design</a><a href="#write-title">writing</a><a href="#photo-title">photography</a><a href="#draw-title">drawing</a><a href="#journey-title">journey</a><a href="#contact-title">say hi</a></nav>
+  </header>
+
+  <section class="hero" aria-labelledby="intro">
+    <div>
+      <h1 id="intro">Hi! I am Aditi.</h1>
+      <p>A short note about the kind of designer I am, what I care about, and what I’m exploring now.</p>
+      <a class="pill" href="#">Download resume</a>
+    </div>
+    <div class="tile feature"><span>GIF or carousel</span></div>
+  </section>
+
+  <section class="design" aria-labelledby="design-title"></section>
+  <section class="write" aria-labelledby="write-title"></section>
+  <section class="photo" aria-labelledby="photo-title"></section>
+  <section class="draw" aria-labelledby="draw-title"></section>
+
+  <section aria-labelledby="journey-title">
+    <div class="row-head"><div><h2 id="journey-title">About me / journey</h2><p>Design, education, places, and the things I picked up along the way.</p></div><a class="pill" href="#">Download resume</a></div>
+    <div class="timeline" tabindex="0" aria-label="Timeline; scroll sideways for more">
+      <div class="timeline-inner">
+        <div class="years"><span></span><span>Earlier</span><span>College</span><span>MakeMyTrip</span><span>Now</span></div>
+        <div class="track"><b>Design</b><span>First design work</span><span>College &amp; competition</span><span>Flights → MyBIS</span><span>Microsoft</span></div>
+        <div class="track"><b>Education</b><span class="span2">Education milestone</span><span class="gap"></span><span class="gap"></span></div>
+        <div class="track"><b>Places</b><span>City</span><span>City</span><span class="span2">City</span></div>
+        <div class="track"><b>Beyond work</b><span class="gap"></span><span>Sketching</span><span>Yoga</span><span>Slacklining · acro yoga · hula hooping</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" aria-label="Reading and music">
+    <div>
+      <h2>I read</h2>
+      <div class="books" aria-label="Book cover collage placeholder">
+        <span class="w2 h3"></span><span class="w2 h3"></span><span class="h2"></span><span class="w2 h2"></span><span></span><span class="h2"></span>
+        <span class="h2"></span><span></span><span></span><span class="w2 h3"></span><span class="w2 h3"></span><span class="h2"></span>
+        <span class="w2 h2"></span><span></span><span class="h2"></span><span></span><span></span><span class="w2"></span>
+      </div>
+      <p class="caption">My year in books, from Goodreads</p>
+    </div>
+    <div>
+      <h2>Now, you listen</h2>
+      <ul class="tracks">
+        <li class="now"><button class="play" type="button" aria-label="Play track 1">▶</button><span>Track title<small>Artist · now playing</small></span></li>
+        <li><button class="play" type="button" aria-label="Play track 2">▶</button><span>Track title<small>Artist</small></span></li>
+        <li><button class="play" type="button" aria-label="Play track 3">▶</button><span>Track title<small>Artist</small></span></li>
+        <li><button class="play" type="button" aria-label="Play track 4">▶</button><span>Track title<small>Artist</small></span></li>
+      </ul>
+      <p class="caption">My latest music discoveries</p>
+    </div>
+  </section>
+
+  <footer aria-labelledby="contact-title">
+    <h2 id="contact-title">Don’t be a stranger! Come say hi!</h2>
+    <address><a href="#">email@example.com</a><a href="#">Contact number</a></address>
+    <svg class="blob" viewBox="0 0 330 260" aria-hidden="true"><path fill="#86a96a" d="M36 168C47 82 112 23 205 18c74-4 125 37 117 99-9 72-75 132-166 139C71 263 26 230 36 168Z"/></svg>
+  </footer>
+</main>
+
+<script>
+  const designFilters = ['All', 'Work', 'College', 'Competitions', 'Architecture'];
+  const rows = {
+    design: ['I design', 'Case studies from work, college, and a design competition.', [
+      ['Helping travelers compare flight fares', 'MakeMyTrip · Flights', 'https://medium.com/gommtdesign/persuading-users-to-upgrade-fare-while-booking-a-flight-f697d25cc315', 'A clearer comparison of baggage, meals, and flexibility helped lift the fare upgrade rate by 44% on the GCC site.', { src: 'fare-comparison.png', alt: 'Redesigned one-way flight fare comparison showing fare tiers and included benefits' }, 'Work'],
+      ['Travel Report Management for Org Admins', 'MakeMyTrip · MyBIS', 'https://www.behance.net/gallery/198262639/Travel-Report-Management-for-Org-Admins', 'A case study on managing travel reports for organization admins.', { label: 'Behance project thumbnail' }, 'Work'],
+      ['Social innovation design & UX research', 'Design competition', 'https://www.behance.net/gallery/105710137/Social-Innovation-Design-UX-Research', 'Won the competition as part of a two-person team.', { label: 'Behance project thumbnail' }, 'Competitions'],
+      ['UX and product design at TED MINT', 'College internship · Sweden', 'https://www.behance.net/gallery/105113919/UX-Product-Design-TED-MINT-Internship', 'A UX and product design project from my college internship in Sweden.', { label: 'Behance project thumbnail' }, 'College'],
+      ['City information app for IIT Guwahati students', 'College project · IIT Guwahati', 'https://www.behance.net/gallery/104829341/UIUX-Design-City-Information-App-for-IITG-Students', 'Designed a city information app for fellow students.', { label: 'Behance project thumbnail' }, 'College'],
+      ['Microsoft', 'Role · impact', null, null, null, 'Work']
+    ], ['t2', 't3', 't4', 't1', 't2', 't1']],
+    write: ['I write', 'Essays and notes from Substack.', [['Article title', 'Essay on Substack'], ['Article title', 'Note on Substack'], ['Article title', 'Essay on Substack'], ['Article title', 'Note on Substack']], ['paper-tile', 'paper-tile', 'paper-tile', 'paper-tile']],
+    photo: ['I photograph', 'Selected Unsplash photos.', [['Photo title', 'Views · downloads'], ['Photo title', 'Views · downloads'], ['Photo title', 'Views · features'], ['Photo title', 'Views · downloads'], ['Photo title', 'Views · downloads']], ['t2', 't3', 't5', 't1', 't4']],
+    draw: ['I draw', 'Sketches from my travels.', [['Place', 'Travel sketch'], ['Place', 'Travel sketch'], ['Place', 'Travel sketch'], ['Place', 'Travel sketch']], ['sketch', 'sketch', 'sketch', 'sketch']]
+  };
+  for (const [key, [title, note, items, tones]] of Object.entries(rows)) {
+    const section = document.querySelector(`section.${key}`);
+    section.innerHTML = `
+      <div class="row-head"><div><h2 id="${key}-title">${title}</h2><p>${note}</p></div><div class="arrows"><button type="button" data-dir="-1" aria-label="Scroll ${title} left">←</button><button type="button" data-dir="1" aria-label="Scroll ${title} right">→</button></div></div>
+      ${key === 'design' ? `<div class="design-filters" role="group" aria-label="Filter design projects">${designFilters.map((label, index) => `<button class="pill" type="button" aria-pressed="${index === 0}">${label}</button>`).join('')}</div>` : ''}
+      <div class="scroller" tabindex="0" aria-label="${title}; scroll sideways for more">
+        ${items.map(([name, meta, href, summary, cover], i) => {
+          const thumbnail = cover?.src ? `<img src="${cover.src}" alt="${cover.alt}">` : `<span>${cover?.label || `Image ${i + 1}`}</span>`;
+          const figure = `<figure${href ? '' : ' class="card"'}><div class="tile ${tones[i]}">${thumbnail}</div><figcaption><span class="card-title">${name}</span><small>${meta}</small>${summary ? `<small>${summary}</small>` : ''}</figcaption></figure>`;
+          return href ? `<a class="card card-link" href="${href}" target="_blank" rel="noopener">${figure}</a>` : figure;
+        }).join('')}
+      </div>
+      ${key === 'design' ? '<p class="filter-status" role="status"></p>' : ''}`;
+    const scroller = section.querySelector('.scroller');
+    section.querySelectorAll('[data-dir]').forEach(button => button.addEventListener('click', () => {
+      scroller.scrollBy({ left: Number(button.dataset.dir) * scroller.clientWidth * .8, behavior: 'smooth' });
+    }));
+  }
+  const designSection = document.querySelector('.design');
+  const designScroller = designSection.querySelector('.scroller');
+  const filterButtons = [...designSection.querySelectorAll('.design-filters button')];
+  const filterStatus = designSection.querySelector('.filter-status');
+  const designArrows = designSection.querySelectorAll('[data-dir]');
+  const updateDesignArrows = () => {
+    const canScroll = !designScroller.hidden && designScroller.scrollWidth > designScroller.clientWidth;
+    designArrows.forEach(arrow => { arrow.disabled = !canScroll; });
+  };
+  new ResizeObserver(updateDesignArrows).observe(designScroller);
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.textContent;
+    filterButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    let hasMatches = false;
+    [...designScroller.children].forEach((card, index) => {
+      card.hidden = filter !== 'All' && rows.design[2][index][5] !== filter;
+      hasMatches ||= !card.hidden;
+    });
+    designScroller.hidden = !hasMatches;
+    designScroller.scrollLeft = 0;
+    filterStatus.textContent = hasMatches ? '' : `No ${filter.toLowerCase()} projects added yet.`;
+    updateDesignArrows();
+  }));
+  document.querySelector('#size').addEventListener('click', event => {
+    const narrow = document.querySelector('#page').classList.toggle('phone');
+    event.currentTarget.setAttribute('aria-pressed', String(narrow));
+  });
+</script>
+</body>
+</html>
