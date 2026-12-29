@@ -3,30 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aditi Bhatt — portfolio wireframe</title>
+<title>Aditi Bhatt — portfolio</title>
 <style>
   * { box-sizing: border-box }
-  :root { --paper: #fffff2; --ink: #3f3e3e; --muted: rgba(63, 62, 62, .55); --line: rgba(0, 0, 0, .15); --wash: rgba(0, 0, 0, .05); --sage: #86a96a }
-  body { margin: 0; background: #f2f2e9; color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif }
+  :root { --paper: #ffffff; --ink: #3f3e3e; --muted: rgba(63, 62, 62, .55); --line: rgba(0, 0, 0, .15); --wash: rgba(0, 0, 0, .05) }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif }
   a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line) }
   button { color: inherit; font: inherit; text-transform: inherit; cursor: pointer }
-  a:focus-visible, button:focus-visible, .scroller:focus-visible, .timeline:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 12px }
-  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px max(16px, calc((100% - 1180px) / 2)); border-bottom: 1px solid var(--line); background: #f2f2e9; text-transform: none }
+  a:focus-visible, button:focus-visible, .scroller:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 12px }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 16px; padding: 12px clamp(20px, 5vw, 72px); border-bottom: 1px solid var(--line); background: var(--paper); text-transform: none }
   .controls p { margin: 0; color: var(--muted); font-size: 13px }
   .pill { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 24px; background: transparent; white-space: nowrap }
   .pill[aria-pressed=true], .pill:hover { background: var(--wash) }
-  .page { position: relative; width: min(1180px, calc(100% - 24px)); margin: 18px auto 40px; padding: 2.4em 4.5% 3em; background: var(--paper); overflow: hidden; container-type: inline-size }
-  .page.phone { max-width: 390px; padding-inline: 22px }
-  .site-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 4.5em }
-  .site-head nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; text-transform: lowercase }
+  .page { position: relative; width: 100%; margin: 0; padding: 2.4em clamp(20px, 5vw, 72px) 3em; background: var(--paper); overflow: hidden; container-type: inline-size }
+  .page.phone { max-width: 390px; margin: 18px auto 40px; padding-inline: 22px; outline: 1px solid var(--line); border-radius: 12px }
+  .site-head { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: baseline; gap: 16px; margin-bottom: 3em }
+  .site-head nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; text-transform: lowercase }
+  .site-head .head-contact { display: flex; white-space: nowrap; justify-content: flex-end; gap: 4px 16px }
   .site-head a, .site-head span { border: 0 }
   h2 { margin: 0; font-weight: 400; font-size: clamp(32px, 4.6cqw, 52px); line-height: 1.05; letter-spacing: -.015em }
   section { position: relative; margin-bottom: 5.5em }
-  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 6%; align-items: center }
+  .hero { margin-bottom: 4em; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); gap: 3.5%; align-items: center }
   .hero h1 { margin: 0 0 .45em; font-weight: 400; font-size: clamp(46px, 7cqw, 86px); line-height: .98; letter-spacing: -.025em }
-  .hero p { max-width: 32ch; margin: 0 0 1.6em; font-size: 19px; line-height: 1.45 }
+  .hero p { max-width: 44ch; margin: 0 0 .8em; font-size: 19px; line-height: 1.45 }
+  .hero p strong { font-weight: 600; color: #111 }
+  .hero p.ps { margin: 1.2em 0 1.6em; color: #6b6b6b; font-size: 16px; font-style: italic }
   .tile { position: relative; overflow: hidden; border-radius: 12px; background: var(--wash) }
   .tile span { position: absolute; left: 14px; bottom: 11px; color: rgba(40, 40, 40, .55); font-size: 12px }
+  .collage { display: grid; grid-template-columns: 1fr 1.1fr 1fr; grid-template-rows: repeat(12, 1fr); gap: 10px; aspect-ratio: 1.55 }
+  .collage img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 10px; display: block }
+  .collage .c1 { grid-column: 2; grid-row: 2 / 12; object-position: 50% 40% }
+  .collage .c2 { grid-column: 1; grid-row: 1 / 7 }
+  .collage .c4 { grid-column: 1; grid-row: 7 / 12; object-position: 50% 60% }
+  .collage .c3 { grid-column: 3; grid-row: 2 / 7 }
+  .collage .c5 { grid-column: 3; grid-row: 7 / 13; object-position: 40% 50% }
   .feature { aspect-ratio: 1.35; background: linear-gradient(180deg, #ecdccf 0%, #d8c7c0 45%, #a9bfc2 100%) }
   .feature::after { content: ""; position: absolute; width: 34%; height: 22%; left: 34%; top: 34%; border-radius: 50%; background: radial-gradient(circle, rgba(63, 62, 62, .45) 1px, transparent 1.5px) 0 0 / 7px 7px; transform: rotate(-12deg) }
   .row-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 1.15em }
@@ -41,20 +51,25 @@
   .filter-status { margin: 0 }
   .scroller { display: flex; gap: 22px; overflow-x: auto; padding: 2px 2px 16px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
   .card { flex: 0 0 auto; margin: 0; scroll-snap-align: start }
-  .card-link { border: 0 }
-  .card-link figure { margin: 0 }
-  .card-link .card-title { text-decoration: underline; text-underline-offset: .2em }
-  .card-link:focus-visible { outline-offset: -2px }
+  .tile-link { display: block; border: 0; border-radius: 12px }
+  .tile-link:focus-visible { outline-offset: 3px }
+  .design .tile, .write .tile, .read .tile { border: 1px solid #ededed; transition: border-color .2s }
+  .write .tile img, .photo .tile img, .read .tile img { display: block; width: 100%; height: 100%; object-fit: cover }
+  .tile-link:hover .tile { border-color: #d6d6d6 }
+  .card .card-title + .tags { margin-top: 8px }
+  .tags.photo-tags { margin-top: 18px }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none }
+  .tags li { padding: 3px 10px; border-radius: 24px; background: rgba(63, 62, 62, .07); color: rgba(63, 62, 62, .8); font-size: 13px; line-height: 1.5; cursor: default; user-select: none }
   .card .tile { aspect-ratio: 1 }
   .card figcaption { margin-top: .85em; font-size: 16px; line-height: 1.35 }
   .card small { display: block; margin-top: 2px; color: var(--muted); font-size: 15px }
   .design .card { width: 420px }
   .design .tile { aspect-ratio: 1.4 }
   .design .tile img { display: block; width: 100%; height: 100%; object-fit: contain }
-  .write .card { width: 270px }
-  .photo .card { width: 210px }
-  .draw .card { width: 330px }
-  .draw .tile { aspect-ratio: 1.4 }
+  .write .card { width: 300px }
+  .write .tile { aspect-ratio: 1 }
+  .photo .card { width: 330px }
+  .photo .tile { aspect-ratio: 1.4 }
   .t1 { background: linear-gradient(145deg, #e7dccb, #cdbfa7) }
   .t2 { background: linear-gradient(180deg, #e9d8cd, #b9cbd0) }
   .t3 { background: linear-gradient(150deg, #d4dfc8, #9db18c) }
@@ -63,119 +78,70 @@
   .t5 span { color: rgba(255, 255, 242, .65) }
   .paper-tile { border: 1px solid rgba(0, 0, 0, .1); background: var(--paper) }
   .paper-tile::before { content: ""; position: absolute; inset: 18px 18px 48px; background: repeating-linear-gradient(var(--paper) 0 13px, rgba(63, 62, 62, .16) 13px 14px) }
-  .paper-tile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to top, var(--paper), rgba(255, 255, 242, 0)) }
+  .paper-tile::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to top, var(--paper), rgba(255, 255, 255, 0)) }
   .paper-tile span { z-index: 1 }
-  .sketch { background: #f7f2e3; border: 1px solid rgba(0, 0, 0, .08) }
-  .sketch::before { content: ""; position: absolute; inset: 24% 18%; border: 1.5px solid rgba(63, 62, 62, .45); border-radius: 48% 52% 42% 58%; transform: rotate(-7deg) }
-  .timeline { overflow-x: auto; padding: 1.6em; border-radius: 12px; background: var(--wash) }
-  .timeline-inner { min-width: 800px }
-  .years, .track { display: grid; grid-template-columns: 126px repeat(4, 1fr); gap: 8px; align-items: center }
-  .years { margin-bottom: 12px; color: var(--muted); font-size: 13px }
-  .track { margin-bottom: 8px }
-  .track b { color: var(--muted); font-weight: 400; font-size: 13px }
-  .track span { min-height: 34px; padding: 7px 12px; border-radius: 24px; background: rgba(255, 255, 242, .82); font-size: 13px }
-  .track .gap { background: transparent }
-  .track .span2 { grid-column: span 2 }
-  .split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 7% }
-  .split h2 { margin-bottom: .45em }
-  .books { display: grid; grid-template-columns: repeat(8, 1fr); grid-auto-rows: 40px; grid-auto-flow: dense; gap: 7px; padding: 12px; border-radius: 12px; background: var(--wash) }
-  .books span { border-radius: 5px; background: #d5c8b4 }
-  .books span:nth-child(5n + 1) { background: #b9cbd0 } .books span:nth-child(5n + 2) { background: #cfd8c6 } .books span:nth-child(5n + 3) { background: #e4c8bd } .books span:nth-child(5n + 4) { background: #2f2f2c }
-  .w2 { grid-column: span 2 } .h2 { grid-row: span 2 } .h3 { grid-row: span 3 }
+  .read .card { width: 170px }
+  .read .tile { aspect-ratio: 2 / 3 }
   .caption { margin: .75em 0 0; color: var(--muted) }
-  .tracks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none }
-  .tracks li { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 12px }
-  .tracks .now { background: var(--wash) }
-  .play { flex: 0 0 auto; width: 40px; height: 40px; padding: 0 0 0 3px; border: 1px solid var(--line); border-radius: 50%; background: transparent; font-size: 11px }
-  .tracks small { display: block; color: var(--muted); font-size: 14px }
-  footer { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; overflow: hidden; padding: 2.4em; border-radius: 12px; background: var(--wash) }
-  footer h2 { position: relative; z-index: 1; max-width: 14ch }
-  address { position: relative; z-index: 1; display: grid; gap: 6px; font-style: normal; font-size: 17px }
-  .blob { position: absolute; z-index: 0; width: 330px; right: -70px; bottom: -125px; opacity: .9 }
+  footer { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; padding: 2.4em; border-radius: 12px; background: var(--wash) }
+  footer h2 { position: relative; z-index: 1 }
+  address { position: relative; z-index: 1; display: grid; gap: 6px; font-style: normal; font-size: 22px }
   @container (max-width: 640px) {
     .site-head { margin-bottom: 3em }
-    .site-head nav { display: none }
-    .hero, .split { grid-template-columns: 1fr }
+    .site-head nav, .site-head .head-contact { display: none }
+    .read .card { width: 42% }
+    .hero { grid-template-columns: 1fr }
     .hero { gap: 2em }
     .hero p { font-size: 17px }
+    .hero p.ps { font-size: 15px }
     section { margin-bottom: 4.2em }
     .arrows { display: none }
     .design .card { width: 95% }
     .design .tile { aspect-ratio: 1.25 }
-    .write .card { width: 76% }
-    .photo .card { width: 58% }
-    .draw .card { width: 82% }
+    .write .card { width: 75% }
+    .photo .card { width: 82% }
     .row-head { align-items: start; flex-direction: column; gap: 12px }
     footer { padding: 1.6em }
-    .blob { width: 230px; right: -80px; bottom: -110px }
   }
 </style>
 </head>
 <body>
 <header class="controls">
-  <p>Wireframe using Laurel Schwulst’s visual mood: warm paper, quiet type, rounded image tiles, and an organic accent.</p>
   <button class="pill" id="size" type="button" aria-pressed="false">Phone width</button>
 </header>
 
 <main class="page" id="page">
   <header class="site-head">
     <a href="#">aditi bhatt</a>
-    <nav aria-label="Wireframe navigation"><a href="#design-title">design</a><a href="#write-title">writing</a><a href="#photo-title">photography</a><a href="#draw-title">drawing</a><a href="#journey-title">journey</a><a href="#contact-title">say hi</a></nav>
+    <nav aria-label="Site navigation"><a href="#design-title">design</a><a href="#read-title">reading</a><a href="#write-title">writing</a><a href="#photo-title">photography</a></nav>
+    <div class="head-contact"><a href="mailto:aditi.bhatt1306@gmail.com">aditi.bhatt1306@gmail.com</a><a href="tel:+917060334165">+91 70603 34165</a></div>
   </header>
 
   <section class="hero" aria-labelledby="intro">
     <div>
       <h1 id="intro">Hi! I am Aditi.</h1>
-      <p>A short note about the kind of designer I am, what I care about, and what I’m exploring now.</p>
+      <p>Product designer with <strong>5+ years of work experience</strong>. Currently designing the file preview experience on mobile and iPad at <strong>Microsoft</strong>. Previously worked at <strong>MakeMyTrip</strong>. Studied design at IIT Guwahati and architecture at IIT Roorkee.</p>
+      <p>I design. I read. I write. I photograph and do 20 other things.</p>
+      <p class="ps">P.S. Chakrasana is my favourite yoga pose. It helps me see the world upside down.</p>
       <a class="pill" href="#">Download resume</a>
     </div>
-    <div class="tile feature"><span>GIF or carousel</span></div>
+    <div class="collage" aria-label="Photos of Aditi">
+      <img class="c2" src="hero-2.jpg" alt="Aditi reading in a bookshop">
+      <img class="c4" src="hero-4.jpg" alt="Aditi in a museum gallery">
+      <img class="c1" src="hero-1.jpg" alt="Aditi looking up and smiling">
+      <img class="c3" src="hero-3.jpg" alt="Aditi doing Chakrasana on a boat at sunrise">
+      <img class="c5" src="hero-5.jpg" alt="Aditi jumping by a lake">
+    </div>
   </section>
 
   <section class="design" aria-labelledby="design-title"></section>
+  <section class="read" aria-labelledby="read-title"></section>
   <section class="write" aria-labelledby="write-title"></section>
   <section class="photo" aria-labelledby="photo-title"></section>
-  <section class="draw" aria-labelledby="draw-title"></section>
-
-  <section aria-labelledby="journey-title">
-    <div class="row-head"><div><h2 id="journey-title">About me / journey</h2><p>Design, education, places, and the things I picked up along the way.</p></div><a class="pill" href="#">Download resume</a></div>
-    <div class="timeline" tabindex="0" aria-label="Timeline; scroll sideways for more">
-      <div class="timeline-inner">
-        <div class="years"><span></span><span>Earlier</span><span>College</span><span>MakeMyTrip</span><span>Now</span></div>
-        <div class="track"><b>Design</b><span>First design work</span><span>College &amp; competition</span><span>Flights → MyBIS</span><span>Microsoft</span></div>
-        <div class="track"><b>Education</b><span class="span2">Education milestone</span><span class="gap"></span><span class="gap"></span></div>
-        <div class="track"><b>Places</b><span>City</span><span>City</span><span class="span2">City</span></div>
-        <div class="track"><b>Beyond work</b><span class="gap"></span><span>Sketching</span><span>Yoga</span><span>Slacklining · acro yoga · hula hooping</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="split" aria-label="Reading and music">
-    <div>
-      <h2>I read</h2>
-      <div class="books" aria-label="Book cover collage placeholder">
-        <span class="w2 h3"></span><span class="w2 h3"></span><span class="h2"></span><span class="w2 h2"></span><span></span><span class="h2"></span>
-        <span class="h2"></span><span></span><span></span><span class="w2 h3"></span><span class="w2 h3"></span><span class="h2"></span>
-        <span class="w2 h2"></span><span></span><span class="h2"></span><span></span><span></span><span class="w2"></span>
-      </div>
-      <p class="caption">My year in books, from Goodreads</p>
-    </div>
-    <div>
-      <h2>Now, you listen</h2>
-      <ul class="tracks">
-        <li class="now"><button class="play" type="button" aria-label="Play track 1">▶</button><span>Track title<small>Artist · now playing</small></span></li>
-        <li><button class="play" type="button" aria-label="Play track 2">▶</button><span>Track title<small>Artist</small></span></li>
-        <li><button class="play" type="button" aria-label="Play track 3">▶</button><span>Track title<small>Artist</small></span></li>
-        <li><button class="play" type="button" aria-label="Play track 4">▶</button><span>Track title<small>Artist</small></span></li>
-      </ul>
-      <p class="caption">My latest music discoveries</p>
-    </div>
-  </section>
 
   <footer aria-labelledby="contact-title">
-    <h2 id="contact-title">Don’t be a stranger! Come say hi!</h2>
-    <address><a href="#">email@example.com</a><a href="#">Contact number</a></address>
-    <svg class="blob" viewBox="0 0 330 260" aria-hidden="true"><path fill="#86a96a" d="M36 168C47 82 112 23 205 18c74-4 125 37 117 99-9 72-75 132-166 139C71 263 26 230 36 168Z"/></svg>
+    <h2 id="contact-title">Don’t be a stranger, come say hi!</h2>
+    <address><a href="mailto:aditi.bhatt1306@gmail.com">aditi.bhatt1306@gmail.com</a><a href="tel:+917060334165">+91 70603 34165</a></address>
   </footer>
 </main>
 
@@ -183,16 +149,52 @@
   const designFilters = ['All', 'Work', 'College', 'Competitions', 'Architecture'];
   const rows = {
     design: ['I design', 'Case studies from work, college, and a design competition.', [
-      ['Helping travelers compare flight fares', 'MakeMyTrip · Flights', 'https://medium.com/gommtdesign/persuading-users-to-upgrade-fare-while-booking-a-flight-f697d25cc315', 'A clearer comparison of baggage, meals, and flexibility helped lift the fare upgrade rate by 44% on the GCC site.', { src: 'fare-comparison.png', alt: 'Redesigned one-way flight fare comparison showing fare tiers and included benefits' }, 'Work'],
-      ['Travel Report Management for Org Admins', 'MakeMyTrip · MyBIS', 'https://www.behance.net/gallery/198262639/Travel-Report-Management-for-Org-Admins', 'A case study on managing travel reports for organization admins.', { label: 'Behance project thumbnail' }, 'Work'],
-      ['Social innovation design & UX research', 'Design competition', 'https://www.behance.net/gallery/105710137/Social-Innovation-Design-UX-Research', 'Won the competition as part of a two-person team.', { label: 'Behance project thumbnail' }, 'Competitions'],
-      ['UX and product design at TED MINT', 'College internship · Sweden', 'https://www.behance.net/gallery/105113919/UX-Product-Design-TED-MINT-Internship', 'A UX and product design project from my college internship in Sweden.', { label: 'Behance project thumbnail' }, 'College'],
-      ['City information app for IIT Guwahati students', 'College project · IIT Guwahati', 'https://www.behance.net/gallery/104829341/UIUX-Design-City-Information-App-for-IITG-Students', 'Designed a city information app for fellow students.', { label: 'Behance project thumbnail' }, 'College'],
+      ['Helping travelers compare flight fares', 'MakeMyTrip · Flights · Desktop', 'https://medium.com/gommtdesign/persuading-users-to-upgrade-fare-while-booking-a-flight-f697d25cc315', 'A clearer comparison of baggage, meals, and flexibility helped lift the fare upgrade rate by 44% on the GCC site.', { src: 'flights-fare-upgrade.jpg', fit: 'cover', alt: 'MakeMyTrip: Redesigning flight fare selection on desktop' }, 'Work'],
+      ['Redesigning flight fare selection on mobile apps', 'MakeMyTrip · Flights · Mobile app', 'https://www.behance.net/gallery/219227453/Redesigning-Flight-Fare-Selection-on-Mobile-Apps', 'Bringing the clearer fare comparison to the mobile app, so travelers can weigh baggage, flexibility, and meals side by side.', { src: 'flights-fare-mobile.jpg', fit: 'cover', alt: 'MakeMyTrip: Redesigning flight fare selection on mobile app' }, 'Work'],
+      ['Travel Report Management for Org Admins', 'MakeMyTrip · myBiz', 'https://www.behance.net/gallery/198262639/Travel-Report-Management-for-Org-Admins', 'A case study on managing travel reports for organization admins.', { src: 'mybiz-travel-reports.jpg', fit: 'cover', alt: 'myBiz hotel report dashboard: Travel report management for org admins' }, 'Work'],
+      ['Social innovation design & UX research', 'Design competition', 'https://www.behance.net/gallery/105710137/Social-Innovation-Design-UX-Research', 'Won the competition as part of a two-person team.', { src: 'social-innovation.jpg', fit: 'cover', alt: 'Social innovation design, winner of UXPLORER 2021' }, 'Competitions'],
+      ['UX and product design at TED MINT', 'College internship · Sweden', 'https://www.behance.net/gallery/105113919/UX-Product-Design-TED-MINT-Internship', 'A UX and product design project from my college internship in Sweden.', { src: 'ted-mint.jpg', fit: 'cover', alt: 'Waterless and sustainable sanitation for the Separette Flatpack Challenge' }, 'College'],
+      ['City information app for IIT Guwahati students', 'College project · IIT Guwahati', 'https://www.behance.net/gallery/104829341/UIUX-Design-City-Information-App-for-IITG-Students', 'Designed a city information app for fellow students.', { src: 'iitg-city-app.jpg', fit: 'cover', alt: 'City information app for IIT Guwahati students' }, 'College'],
       ['Microsoft', 'Role · impact', null, null, null, 'Work']
-    ], ['t2', 't3', 't4', 't1', 't2', 't1']],
-    write: ['I write', 'Essays and notes from Substack.', [['Article title', 'Essay on Substack'], ['Article title', 'Note on Substack'], ['Article title', 'Essay on Substack'], ['Article title', 'Note on Substack']], ['paper-tile', 'paper-tile', 'paper-tile', 'paper-tile']],
-    photo: ['I photograph', 'Selected Unsplash photos.', [['Photo title', 'Views · downloads'], ['Photo title', 'Views · downloads'], ['Photo title', 'Views · features'], ['Photo title', 'Views · downloads'], ['Photo title', 'Views · downloads']], ['t2', 't3', 't5', 't1', 't4']],
-    draw: ['I draw', 'Sketches from my travels.', [['Place', 'Travel sketch'], ['Place', 'Travel sketch'], ['Place', 'Travel sketch'], ['Place', 'Travel sketch']], ['sketch', 'sketch', 'sketch', 'sketch']]
+    ], ['t2', 't2', 't3', 't4', 't1', 't2', 't1']],
+    write: ['I write', 'Essays and notes from Substack.', [
+      ['30 lessons at 30', 'Substack · Jun 2026', 'https://aditimoves.substack.com/p/30-lessons-at-30', 'I think I am officially old enough to give lessons to everyone, am I?', { src: 'write-30-lessons.jpg', fit: 'cover', alt: 'Aditi cutting her 30th birthday cake' }],
+      ['My yoga teacher\'s training course at Rishikesh', 'Substack series · 15 posts', 'https://aditimoves.substack.com/s/yoga-se-hi-hoga-my-15-day-yoga-journey', null, { src: 'write-yoga-rishikesh.jpg', fit: 'cover', alt: 'Partner yoga practice during teacher training in Rishikesh' }],
+      ['Women at lunch & leisure', 'Substack · Jun 2026', 'https://aditimoves.substack.com/p/women-at-lunch-and-leisure', 'I bet watching women at leisure can save anyone\'s day!', { src: 'write-women-at-leisure.jpg', fit: 'cover', alt: 'A laptop and lunch at a busy cafe' }],
+      ['Am I too old to read Harry Potter at 30?', 'Substack · Jun 2026', 'https://aditimoves.substack.com/p/am-i-too-old-to-read-harry-potter', 'Harry Potter and the Philosopher\'s Stone, with my idiotic thoughts.', { src: 'write-harry-potter.jpg', fit: 'cover', alt: 'A copy of Harry Potter and the Philosopher\'s Stone on a desk' }],
+      ['Eat Pray Love & Read', 'Substack · Jan 2026', 'https://aditimoves.substack.com/p/eat-pray-love-and-read', 'Elizabeth Gilbert\'s guide to finding balance!', { src: 'write-eat-pray-love.jpg', fit: 'cover', alt: 'Eat Pray Love beside a cup of tea' }],
+      ['February \'26: trying to bend it like Beckham', 'Substack · Mar 2026', 'https://aditimoves.substack.com/p/february-26-trying-to-bend-it-like', 'Navigating life, workplace expectations, and Delhi in the shortest month that felt way too long.', { src: 'write-bend-it-like-beckham.jpg', fit: 'cover', alt: 'Aditi in a backbend among red tulips' }],
+      ['Beginning to begin the life I wish for', 'Substack · Nov 2025', 'https://aditimoves.substack.com/p/beginning-to-begin-the-life-i-wish', 'Not exactly a yogi life but kinda yogic life.', { src: 'write-beginning-to-begin.jpg', fit: 'cover', alt: 'Aditi writing in a notebook on a yoga mat' }]
+    ], ['t1', 't1', 't1', 't1', 't1', 't1', 't1']],
+    photo: ['I photograph', 'My most viewed photos on Unsplash.', [
+      ["Underestimated Sunrises", '592,929 views · 47,228 downloads', 'https://unsplash.com/photos/nZRIqZ-pKWA', null, { src: 'photo-underestimated-sunrises.jpg', fit: 'cover', alt: 'a group of horses grazing on a lush green hillside' }, ["wallpaper", "mountains", "animals", "sunrise", "india"]],
+      ["Walking by the art", '83,046 views · 246 downloads', 'https://unsplash.com/photos/H_9XuDyViwo', null, { src: 'photo-walking-by-the-art.jpg', fit: 'cover', alt: 'Walking by the art' }, ["art", "india", "graffiti", "delhi", "wall art"]],
+      ["Date", '70,666 views · 664 downloads', 'https://unsplash.com/photos/eaOo0ZqY2lM', null, { src: 'photo-date.jpg', fit: 'cover', alt: 'a group of people standing on top of a lush green field' }, ["sunset", "people", "green", "mountains", "clouds"]],
+      ["Vijay Stambh", '62,195 views · 7,540 downloads', 'https://unsplash.com/photos/ktC-qflTP8o', null, { src: 'photo-vijay-stambh.jpg', fit: 'cover', alt: 'a tall tower with a clock on the top of it' }, ["building", "architecture", "india", "desert", "stone"]],
+      ["Old and abandoned", '60,921 views · 339 downloads', 'https://unsplash.com/photos/XJKD-wwYTo8', null, { src: 'photo-old-and-abandoned.jpg', fit: 'cover', alt: 'a large building with a dome on top of it' }, ["architecture", "india", "photography", "history", "delhi"]],
+      ["Immersed", '46,423 views · 247 downloads', 'https://unsplash.com/photos/qwkXTmhlQTk', null, { src: 'photo-immersed.jpg', fit: 'cover', alt: 'Immersed' }, ["wallpaper", "art", "architecture", "god", "growth"]],
+      ["People walking in front of large floor-to-ceiling windows", '42,079 views · 230 downloads', 'https://unsplash.com/photos/5t0oThMLugM', null, { src: 'photo-people-walking-in-front-of-lar.jpg', fit: 'cover', alt: 'a couple of people that are standing in a room' }, ["woman", "building", "female", "face", "adult"]],
+      ["Friends & Faith", '41,952 views · 228 downloads', 'https://unsplash.com/photos/ohGXAzpzrm0', null, { src: 'photo-friends-faith.jpg', fit: 'cover', alt: 'Friends & Faith' }, ["portrait", "mountains", "india", "buddha", "god"]],
+      ["Not every door opens", '29,687 views · 383 downloads', 'https://unsplash.com/photos/K9fqYR-s-Dk', null, { src: 'photo-not-every-door-opens.jpg', fit: 'cover', alt: 'a green door with a wrought iron design' }, ["travel", "architecture", "dubai", "street", "door"]],
+      ["Reflection of history", '72,526 views · 578 downloads', 'https://unsplash.com/photos/KJbaT8_xutY', null, { src: 'photo-reflection-of-history.jpg', fit: 'cover', alt: 'a large building sitting next to a lush green field' }, ["tourism", "palm", "indian culture", "islamic art", "arch"]]
+    ], ['t1', 't1', 't1', 't1', 't1', 't1', 't1', 't1', 't1', 't1']],
+    read: ['I read', 'My 2026 <a href="https://www.goodreads.com/user/year_in_books/2026" target="_blank" rel="noopener">year in books</a> on Goodreads.', [
+      ["Bahrisons", "Anuj Bahri", 'https://www.goodreads.com/book/show/204610751-bahrisons', null, { src: 'book-bahrisons.jpg', fit: 'cover', alt: "Bahrisons by Anuj Bahri" }],
+      ["The Tombstone In My Garden", "Temsula Ao", 'https://www.goodreads.com/book/show/60165370-the-tombstone-in-my-garden', null, { src: 'book-the-tombstone-in-my-garden.jpg', fit: 'cover', alt: "The Tombstone In My Garden by Temsula Ao" }],
+      ["Narak Yatra", "Gyan Chaturvedi", 'https://www.goodreads.com/book/show/17934016-narak-yatra', null, { src: 'book-narak-yatra.jpg', fit: 'cover', alt: "Narak Yatra by Gyan Chaturvedi" }],
+      ["There Are Rivers in the Sky", "Elif Shafak", 'https://www.goodreads.com/book/show/202468422-there-are-rivers-in-the-sky', null, { src: 'book-there-are-rivers-in-the-sky.jpg', fit: 'cover', alt: "There Are Rivers in the Sky by Elif Shafak" }],
+      ["The Forest of Enchantments", "Chitra Banerjee Divakaruni", 'https://www.goodreads.com/book/show/43293099-the-forest-of-enchantments', null, { src: 'book-the-forest-of-enchantments.jpg', fit: 'cover', alt: "The Forest of Enchantments by Chitra Banerjee Divakaruni" }],
+      ["How to Forget", "Meera Ganapathi", 'https://www.goodreads.com/book/show/237784943-how-to-forget', null, { src: 'book-how-to-forget.jpg', fit: 'cover', alt: "How to Forget by Meera Ganapathi" }],
+      ["Harry Potter and the Philosopher's Stone", "J.K. Rowling", 'https://www.goodreads.com/book/show/42844155-harry-potter-and-the-philosopher-s-stone', null, { src: 'book-harry-potter-and-the-philosopher-s-stone.jpg', fit: 'cover', alt: "Harry Potter and the Philosopher's Stone by J.K. Rowling" }],
+      ["Harry Potter and the Chamber of Secrets", "J.K. Rowling", 'https://www.goodreads.com/book/show/15881.Harry_Potter_and_the_Chamber_of_Secrets', null, { src: 'book-harry-potter-and-the-chamber-of-secrets.jpg', fit: 'cover', alt: "Harry Potter and the Chamber of Secrets by J.K. Rowling" }],
+      ["Harry Potter and the Prisoner of Azkaban", "J.K. Rowling", 'https://www.goodreads.com/book/show/5.Harry_Potter_and_the_Prisoner_of_Azkaban', null, { src: 'book-harry-potter-and-the-prisoner-of-azkaban.jpg', fit: 'cover', alt: "Harry Potter and the Prisoner of Azkaban by J.K. Rowling" }],
+      ["Harry Potter and the Goblet of Fire", "J.K. Rowling", 'https://www.goodreads.com/book/show/58613424-harry-potter-and-the-goblet-of-fire', null, { src: 'book-harry-potter-and-the-goblet-of-fire.jpg', fit: 'cover', alt: "Harry Potter and the Goblet of Fire by J.K. Rowling" }],
+      ["Harry Potter and the Order of the Phoenix", "J.K. Rowling", 'https://www.goodreads.com/book/show/1317181.Harry_Potter_and_the_Order_of_the_Phoenix', null, { src: 'book-harry-potter-and-the-order-of-the-phoeni.jpg', fit: 'cover', alt: "Harry Potter and the Order of the Phoenix by J.K. Rowling" }],
+      ["Harry Potter and the Half-Blood Prince", "J.K. Rowling", 'https://www.goodreads.com/book/show/93124.Harry_Potter_and_the_Half_Blood_Prince', null, { src: 'book-harry-potter-and-the-half-blood-prince.jpg', fit: 'cover', alt: "Harry Potter and the Half-Blood Prince by J.K. Rowling" }],
+      ["Harry Potter and the Deathly Hallows", "J.K. Rowling", 'https://www.goodreads.com/book/show/820343.Harry_Potter_and_the_Deathly_Hallows', null, { src: 'book-harry-potter-and-the-deathly-hallows.jpg', fit: 'cover', alt: "Harry Potter and the Deathly Hallows by J.K. Rowling" }],
+      ["I Feel Bad About My Neck and Other Thoughts on Being a Woman", "Nora Ephron", 'https://www.goodreads.com/book/show/8765.I_Feel_Bad_About_My_Neck_and_Other_Thoughts_on_Being_a_Woman', null, { src: 'book-i-feel-bad-about-my-neck-and-other-thoug.jpg', fit: 'cover', alt: "I Feel Bad About My Neck and Other Thoughts on Being a Woman by Nora Ephron" }],
+      ["Interpreter of Maladies", "Jhumpa Lahiri", 'https://www.goodreads.com/book/show/5439.Interpreter_of_Maladies', null, { src: 'book-interpreter-of-maladies.jpg', fit: 'cover', alt: "Interpreter of Maladies by Jhumpa Lahiri" }]
+    ], ['t1', 't1', 't1', 't1', 't1', 't1', 't1', 't1', 't1', 't1', 't1', 't1', 't1', 't1', 't1']]
   };
   for (const [key, [title, note, items, tones]] of Object.entries(rows)) {
     const section = document.querySelector(`section.${key}`);
@@ -200,10 +202,13 @@
       <div class="row-head"><div><h2 id="${key}-title">${title}</h2><p>${note}</p></div><div class="arrows"><button type="button" data-dir="-1" aria-label="Scroll ${title} left">←</button><button type="button" data-dir="1" aria-label="Scroll ${title} right">→</button></div></div>
       ${key === 'design' ? `<div class="design-filters" role="group" aria-label="Filter design projects">${designFilters.map((label, index) => `<button class="pill" type="button" aria-pressed="${index === 0}">${label}</button>`).join('')}</div>` : ''}
       <div class="scroller" tabindex="0" aria-label="${title}; scroll sideways for more">
-        ${items.map(([name, meta, href, summary, cover], i) => {
-          const thumbnail = cover?.src ? `<img src="${cover.src}" alt="${cover.alt}">` : `<span>${cover?.label || `Image ${i + 1}`}</span>`;
-          const figure = `<figure${href ? '' : ' class="card"'}><div class="tile ${tones[i]}">${thumbnail}</div><figcaption><span class="card-title">${name}</span><small>${meta}</small>${summary ? `<small>${summary}</small>` : ''}</figcaption></figure>`;
-          return href ? `<a class="card card-link" href="${href}" target="_blank" rel="noopener">${figure}</a>` : figure;
+        ${items.map(([name, meta, href, summary, cover, extra], i) => {
+          const thumbnail = cover?.src ? `<img src="${cover.src}" alt="${cover.alt}"${cover.fit ? ` style="object-fit:${cover.fit}"` : ''}>` : `<span>${cover?.label || `Image ${i + 1}`}</span>`;
+          const tile = `<div class="tile ${tones[i]}">${thumbnail}</div>`;
+          const media = href ? `<a class="tile-link" href="${href}" target="_blank" rel="noopener" aria-label="${name} (opens in a new tab)">${tile}</a>` : tile;
+          const title = key === 'design' && cover?.src ? '' : `<span class="card-title">${name}</span>`;
+          const details = key === 'design' ? `<ul class="tags">${meta.split(' · ').map(tag => `<li>${tag}</li>`).join('')}</ul>` : `<small>${meta}</small>`;
+          return `<figure class="card">${media}<figcaption>${title}${details}${summary ? `<small>${summary}</small>` : ''}${key === 'photo' && extra ? `<ul class="tags photo-tags">${extra.map(tag => `<li>${tag}</li>`).join('')}</ul>` : ''}</figcaption></figure>`;
         }).join('')}
       </div>
       ${key === 'design' ? '<p class="filter-status" role="status"></p>' : ''}`;
