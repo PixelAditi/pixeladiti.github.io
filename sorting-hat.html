@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Studio Sorting Quiz — Aditi Bhatt</title>
+<style>
+  * { box-sizing: border-box }
+  :root { --paper: #ffffff; --ink: #3f3e3e; --muted: rgba(63, 62, 62, .6); --line: rgba(0, 0, 0, .12); --wash: rgba(0, 0, 0, .05); --accent: #6e4520; --tint: #f0e9e1; --chip: #f7f2ed }
+  .tint .stats span { color: rgba(63, 62, 62, .82) }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif }
+  a { color: inherit; text-decoration: none }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 12px }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 64px) }
+  .band { padding: clamp(56px, 8vw, 96px) 0 }
+  .tint { background: var(--tint) }
+  .back { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; padding: 6px 14px 6px 10px; border: 1px solid var(--line); border-radius: 24px; font-size: 15px }
+  .back:hover { background: var(--wash) }
+  .back svg { width: 16px; height: 16px }
+  .logo { display: block; height: 30px; width: auto; margin-bottom: 36px }
+  .label { margin: 0 0 14px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase }
+  h1 { max-width: 20ch; margin: 0; font-weight: 600; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -.02em }
+  h2 { margin: 0 0 18px; font-weight: 600; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -.01em }
+  p { margin: 0 }
+  .intro { max-width: 52ch; color: var(--muted); font-size: 18px }
+  .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(48px, 7vw, 80px) }
+  .meta ul { margin: 0; padding: 0; list-style: none }
+  .meta li { margin-bottom: 6px; font-size: 16px }
+  .quote { position: relative; max-width: 60ch; padding-left: 4px; font-size: clamp(20px, 2.4vw, 26px); font-style: italic; line-height: 1.45 }
+  .quote::before { content: "“"; display: block; height: .55em; color: var(--accent); font: 700 84px/1 Georgia, serif; font-style: normal }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; padding: 0; list-style: none }
+  .flow li { padding: 12px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: 16px }
+  .flow li.end { display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; position: relative }
+  .flow li.end .on { align-self: flex-start; padding: 12px 20px; border-radius: 10px; background: var(--accent); color: #fff }
+  .flow li.end .opt { align-self: flex-start; white-space: nowrap; padding: 8px 14px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 14px }
+  .flow li.end .opt em { font-style: normal }
+  .flow:has(.end) { align-items: flex-start }
+  .flow:has(.end) .arrow { margin-top: 25px }
+  .flow li.on { border-color: var(--accent); background: var(--accent); color: #fff }
+  .flow .arrow { width: 48px; height: 1px; padding: 0; border: 0; background: var(--line); position: relative; border-radius: 0 }
+  .flow .arrow::after { content: ""; position: absolute; right: 0; top: -4px; border: 4.5px solid transparent; border-left: 7px solid rgba(0, 0, 0, .25); border-right: 0 }
+  .boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+  .box { padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px }
+  .box b { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 600 }
+  .box span { color: var(--muted) }
+  .panel { padding: clamp(32px, 5vw, 48px); border-radius: 20px; background: var(--tint) }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px }
+  .chips div { flex: 1 1 220px; padding: 20px 24px; border-radius: 12px; background: var(--paper) }
+  .chips b { font-weight: 600; letter-spacing: .02em; text-transform: uppercase; font-size: 14px }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 8px }
+  .stats strong { display: block; color: var(--accent); font-size: clamp(36px, 5vw, 52px); font-weight: 600; line-height: 1 }
+  .stats span { display: block; margin-top: 10px; color: var(--muted) }
+  .story { max-width: 60ch; margin-top: 48px; font-size: clamp(18px, 2vw, 22px); line-height: 1.5 }
+  .scale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; padding: 0; list-style: none }
+  .scale li { position: relative; padding: 24px; border: 1px solid var(--line); border-radius: 12px }
+  .scale li.now { border-color: var(--accent); background: var(--tint) }
+  .scale .step { display: block; margin-bottom: 12px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase }
+  .scale strong { display: block; font-size: clamp(30px, 4vw, 40px); font-weight: 600; line-height: 1 }
+  .scale strong + span { display: block; margin-top: 8px; color: var(--muted) }
+  .shot { margin: 0 }
+  .shot .frame { padding: clamp(14px, 2.4vw, 28px); border-radius: 20px; background: var(--tint) }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(70, 45, 20, .14) }
+  .shot figcaption { margin-top: 14px; color: var(--muted); font-size: 15px }
+  .shot figcaption b { color: var(--ink); font-weight: 600 }
+  .hero-shot { margin-top: clamp(48px, 7vw, 80px) }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 40px) 24px; margin-top: 8px }
+  .shots .wide { grid-column: 1 / -1 }
+  .wrap.foot { padding-top: 56px; padding-bottom: 72px }
+  .foot a { border-bottom: 1px solid var(--line) }
+  @media (max-width: 720px) {
+    .meta, .split, .boxes, .stats, .scale, .shots { grid-template-columns: 1fr }
+    .meta { gap: 24px }
+    .flow .arrow { width: 20px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <a class="back" href="index.html#design-title" aria-label="Back to home">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+      Home
+    </a>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <img class="logo" src="microsoft-logo.png" alt="Microsoft">
+      <p class="label">The Studio Sorting Quiz</p>
+      <h1>Microsoft IDC quarterly meetup</h1>
+      <p class="intro" style="margin-top:24px">Our quarterly design meetups welcome new joiners, celebrate work anniversaries, share what’s happening in the studio and host an AMA with design leaders. To keep them fun and engaging, we plan a few activities, and this was one of them, built around a Harry Potter theme.</p>
+      <div class="meta">
+        <div><p class="label">My role</p><ul><li>Core organiser</li><li>Designed &amp; built the quiz</li><li>Co-hosted the entire event</li></ul></div>
+        <div><p class="label">Team</p><ul><li>1 designer (collaborator)</li></ul></div>
+        <div><p class="label">Built with</p><ul><li>GitHub Copilot app</li><li>GitHub Pages &amp; FigJam</li></ul></div>
+      </div>
+      <figure class="shot hero-shot">
+        <div class="frame"><img src="shq-intro.jpg" width="1600" height="1000" alt="Quiz start screen: pixel-art Great Hall with the title The Studio Sorting Quiz"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <p class="quote">2026 marked 25 years of the Harry Potter films, so our Studio 91 quarterly meetup went to Hogwarts.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>A quick way to get everyone playing</h2>
+      <p class="intro">Five everyday office dilemmas, like a “Chai?” ping mid-task or a PM’s “tiny design change”. Each answer leans towards a house, and the hat sorts you into one of the four.</p>
+      <div style="margin-top:48px">
+        <p class="label">How it worked</p>
+        <ul class="flow" aria-label="Answer, get sorted, take your seat, optionally download a Teams background">
+          <li>Answer 5 questions</li><li class="arrow" aria-hidden="true"></li>
+          <li>Get sorted</li><li class="arrow" aria-hidden="true"></li>
+          <li class="end"><span class="on">Take your seat in the Great Hall</span><span class="opt">+ Download your house Teams background <em>(optional)</em></span></li>
+        </ul>
+      </div>
+      <div class="shots" style="margin-top:56px">
+        <figure class="shot">
+          <div class="frame"><img src="shq-question.jpg" width="1600" height="1000" alt="A quiz question asked by the Sorting Hat with four answer choices" loading="lazy"></div>
+          <figcaption><b>The hat asks.</b> Choice-based questions, one at a time.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame"><img src="shq-result.jpg" width="1600" height="1000" alt="Result screen sorting the player into Ravenclaw" loading="lazy"></div>
+          <figcaption><b>The hat decides.</b> Then you take your seat at your house table on a shared FigJam Great Hall, or download a house Teams background.</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <div class="frame"><img src="shq-hall.jpg" width="1600" height="921" alt="The shared FigJam Great Hall during the meetup, with designers placing their names at their house tables" loading="lazy"></div>
+          <figcaption><b>The Great Hall, live.</b> Designers finding their seats at their house tables during the meetup.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Made with AI</h2>
+      <p class="intro">Brainstormed, designed, written, built and published in a few days with the GitHub Copilot app.</p>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <h2>Impact</h2>
+      <div class="stats">
+        <div><strong>180+</strong><span>designers took part across Studio 91, Microsoft IDC</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap foot"><a href="index.html#design-title">← Back to all projects</a></div>
+</main>
+</body>
+</html>

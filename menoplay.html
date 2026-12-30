@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MenoPlay — Aditi Bhatt</title>
+<style>
+  * { box-sizing: border-box }
+  :root { --paper: #ffffff; --ink: #3f3e3e; --muted: rgba(63, 62, 62, .6); --line: rgba(0, 0, 0, .12); --wash: rgba(0, 0, 0, .05); --accent: #3f6b4a; --tint: #f5ede3; --chip: #faf6f0 }
+  .tint .stats span { color: rgba(63, 62, 62, .82) }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif }
+  a { color: inherit; text-decoration: none }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 12px }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 64px) }
+  .band { padding: clamp(56px, 8vw, 96px) 0 }
+  .tint { background: var(--tint) }
+  .back { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; padding: 6px 14px 6px 10px; border: 1px solid var(--line); border-radius: 24px; font-size: 15px }
+  .back:hover { background: var(--wash) }
+  .back svg { width: 16px; height: 16px }
+  .logo { display: block; height: 30px; width: auto; margin-bottom: 36px }
+  .label { margin: 0 0 14px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase }
+  h1 { max-width: 20ch; margin: 0; font-weight: 600; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -.02em }
+  h2 { margin: 0 0 18px; font-weight: 600; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -.01em }
+  p { margin: 0 }
+  .intro { max-width: 52ch; color: var(--muted); font-size: 18px }
+  .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(48px, 7vw, 80px) }
+  .meta ul { margin: 0; padding: 0; list-style: none }
+  .meta li { margin-bottom: 6px; font-size: 16px }
+  .quote { position: relative; max-width: 60ch; padding-left: 4px; font-size: clamp(20px, 2.4vw, 26px); font-style: italic; line-height: 1.45 }
+  .quote::before { content: "“"; display: block; height: .55em; color: var(--accent); font: 700 84px/1 Georgia, serif; font-style: normal }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; padding: 0; list-style: none }
+  .flow li { padding: 12px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: 16px }
+  .flow li.end { display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; position: relative }
+  .flow li.end .on { align-self: flex-start; padding: 12px 20px; border-radius: 10px; background: var(--accent); color: #fff }
+  .flow li.end .opt { align-self: flex-start; white-space: nowrap; padding: 8px 14px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 14px }
+  .flow li.end .opt em { font-style: normal }
+  .flow:has(.end) { align-items: flex-start }
+  .flow:has(.end) .arrow { margin-top: 25px }
+  .flow li.on { border-color: var(--accent); background: var(--accent); color: #fff }
+  .flow .arrow { width: 48px; height: 1px; padding: 0; border: 0; background: var(--line); position: relative; border-radius: 0 }
+  .flow .arrow::after { content: ""; position: absolute; right: 0; top: -4px; border: 4.5px solid transparent; border-left: 7px solid rgba(0, 0, 0, .25); border-right: 0 }
+  .boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+  .box { padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px }
+  .box b { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 600 }
+  .box span { color: var(--muted) }
+  .panel { padding: clamp(32px, 5vw, 48px); border-radius: 20px; background: var(--tint) }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px }
+  .chips div { flex: 1 1 220px; padding: 20px 24px; border-radius: 12px; background: var(--paper) }
+  .chips b { font-weight: 600; letter-spacing: .02em; text-transform: uppercase; font-size: 14px }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 8px }
+  .stats strong { display: block; color: var(--accent); font-size: clamp(36px, 5vw, 52px); font-weight: 600; line-height: 1 }
+  .stats span { display: block; margin-top: 10px; color: var(--muted) }
+  .story { max-width: 60ch; margin-top: 48px; font-size: clamp(18px, 2vw, 22px); line-height: 1.5 }
+  .scale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; padding: 0; list-style: none }
+  .scale li { position: relative; padding: 24px; border: 1px solid var(--line); border-radius: 12px }
+  .scale li.now { border-color: var(--accent); background: var(--tint) }
+  .scale .step { display: block; margin-bottom: 12px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase }
+  .scale strong { display: block; font-size: clamp(30px, 4vw, 40px); font-weight: 600; line-height: 1 }
+  .scale strong + span { display: block; margin-top: 8px; color: var(--muted) }
+  .shot { margin: 0 }
+  .shot .frame { padding: clamp(14px, 2.4vw, 28px); border-radius: 20px; background: var(--tint) }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(70, 50, 30, .14) }
+  .shot figcaption { margin-top: 14px; color: var(--muted); font-size: 15px }
+  .shot figcaption b { color: var(--ink); font-weight: 600 }
+  .shot figcaption a { color: var(--accent) }
+  .video { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; box-shadow: 0 12px 32px rgba(70, 50, 30, .14) }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+  .video .play { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer }
+  .video .play img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; box-shadow: none }
+  .video .btn { position: absolute; right: 9%; bottom: 13%; width: 64px; height: 46px; border-radius: 14px; background: rgba(0, 0, 0, .72); transition: background .2s }
+  .video .btn::after { content: ""; position: absolute; left: 25px; top: 13px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff }
+  .video .play:hover .btn, .video .play:focus-visible .btn { background: #f00 }
+  .hero-shot { margin-top: clamp(48px, 7vw, 80px) }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 40px) 24px; margin-top: 8px }
+  .shots .wide { grid-column: 1 / -1 }
+  .why strong { font-weight: 600; color: var(--ink) }
+  .why { display: grid; gap: 18px; max-width: 64ch; font-size: 18px; line-height: 1.6 }
+  .areas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none }
+  .areas li { padding: 16px 20px; border: 1px solid var(--accent); border-radius: 10px; background: var(--tint); color: var(--accent); font-weight: 600 }
+  .stall { display: grid; grid-template-columns: 1.78fr 1fr; gap: 16px }
+  .stall img { height: 100% ; object-fit: cover }
+  h3 { margin: 0 0 12px; font-weight: 600; font-size: clamp(20px, 2.2vw, 24px) }
+  .feedback { grid-template-columns: 1.3fr 1fr; align-items: center }
+  .feedback .shot .frame { background: var(--paper) }
+  .said { display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none }
+  .said li { padding: 16px 20px; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--paper); font-size: 17px; font-style: italic }
+  .wrap.foot { padding-top: 56px; padding-bottom: 72px }
+  .foot a { border-bottom: 1px solid var(--line) }
+  @media (max-width: 720px) {
+    .meta, .split, .boxes, .stats, .scale, .shots, .stall { grid-template-columns: 1fr }
+    .areas { grid-template-columns: 1fr 1fr }
+    .meta { gap: 24px }
+    .flow .arrow { width: 20px }
+  }
+  .research { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px }
+  .research .box { background: var(--paper) }
+  .research .step { display: block; margin-bottom: 10px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase }
+  @media (max-width: 720px) { .research { grid-template-columns: 1fr } }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <a class="back" href="index.html#design-title" aria-label="Back to home">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+      Home
+    </a>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <img class="logo" src="microsoft-logo.png" alt="Microsoft">
+      <p class="label">MenoPlay · Hackathon 2026</p>
+      <h1>A game that lets you live a year of perimenopause</h1>
+      <p class="intro" style="margin-top:24px">Our entry for the Microsoft Hackathon 2026 Executive Challenge, “Reimagining women’s health”. Menopause is rarely talked about at home or at work, so we made a story game where you step into one woman’s year and see how it touches her body, mind, relationships and work. No pause, only play!</p>
+      <div class="meta">
+        <div><p class="label">My role</p><ul><li>Secondary &amp; user research</li><li>Co-designed the game</li><li>Prepared the demo video (story &amp; script)</li></ul></div>
+        <div><p class="label">Team</p><ul><li>3 designers</li></ul></div>
+        <div><p class="label">Built with</p><ul><li>GitHub Copilot app</li><li>Figma &amp; Clipchamp</li></ul></div>
+      </div>
+      <figure class="shot hero-shot">
+        <div class="frame"><div class="video"><button type="button" class="play" aria-label="Play the MenoPlay demo video" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube-nocookie.com/embed/SwtgIETjptw?rel=0&amp;autoplay=1&quot; title=&quot;MenoPlay demo video&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot; allowfullscreen></iframe>'"><img src="mp-video.jpg" width="1280" height="720" alt="MenoPlay demo video cover"><span class="btn" aria-hidden="true"></span></button></div></div>
+        <figcaption><b>The 2-minute hackathon demo video.</b> <a href="https://youtu.be/SwtgIETjptw" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Why this theme</h2>
+      <div class="why">
+        <p>Most hackathon challenges were about improving workflows or product experiences. <strong>We wanted to apply our design thinking to a real-life issue</strong>, and “Reimagining women’s health” resonated with all three of us, as each of us cares deeply about women’s issues.</p>
+        <p>Looking across a woman’s life, menstruation and childbirth already have many resources and good design thinking around them. <strong>The later years, perimenopause and menopause, have very little awareness.</strong> Even we knew about it only from what our mothers had shared.</p>
+        <p>So we picked it. <em>If nothing else, we would learn about perimenopause and menopause ourselves, and be ready when our time comes.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <h2>Research</h2>
+      <p class="intro">We started by getting ourselves educated on the topic, then spoke to the women who had lived it and the people who care for them.</p>
+      <div class="research">
+        <div class="box"><span class="step">Secondary research</span><span>Reading up on perimenopause and menopause, its symptoms and how it is seen in India.</span></div>
+        <div class="box"><span class="step">In-depth interviews</span><span>Women who had been through menopause: working professionals living with family and kids.</span></div>
+        <div class="box"><span class="step">Expert conversations</span><span>Health professionals, including gynaecologists, and people working in health policy.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="label">Primary persona</p>
+          <h2>Meera, 43</h2>
+          <p class="intro">Senior manager in Bengaluru. Husband, a daughter of sixteen and a son of thirteen, and a mother far away who is getting frail. Something is off, and she doesn’t have a word for it yet.</p>
+        </div>
+        <p class="quote">A story about a year nobody prepares you for.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>How the game works</h2>
+      <p class="intro">One year of Meera’s life is laid out as a Madhubani tree of life. We chose a tree because, as you move ahead in the game, you grow in knowledge and understanding, just like a tree grows. There are no right answers and you cannot lose.</p>
+      <p class="label" style="margin-top:40px">Four areas of life, four columns of the tree</p>
+      <ul class="areas"><li>Body</li><li>Mind</li><li>Relationships</li><li>Work &amp; hobbies</li></ul>
+      <p class="intro" style="margin-top:16px">These were the primary areas of a woman’s life touched during this time. Every situation in the game belongs to one of them.</p>
+      <div style="margin-top:48px">
+        <p class="label">At every stop</p>
+        <ul class="flow" aria-label="Read the situation, pick an envelope, read what happens, turn over for the science">
+          <li>Read the situation</li><li class="arrow" aria-hidden="true"></li>
+          <li>Pick 1 of 2–3 envelopes</li><li class="arrow" aria-hidden="true"></li>
+          <li>See what happens</li><li class="arrow" aria-hidden="true"></li>
+          <li class="on">Turn over for the science</li>
+        </ul>
+      </div>
+      <div class="shots" style="margin-top:56px">
+        <figure class="shot wide">
+          <div class="frame"><img src="mp-map.jpg" width="1600" height="1000" alt="The tree of life map with four columns: body, mind, relationships, and work and hobbies" loading="lazy"></div>
+          <figcaption><b>The tree of life.</b> Each stop wears its area’s painted medallion, and the path forks with your choices.</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <div class="frame"><img src="mp-envelopes.jpg" width="1600" height="555" alt="A situation with three envelope choices" loading="lazy"></div>
+          <figcaption><b>Pick an envelope.</b> Everyday moments at home and at work, with two or three ways to respond.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame"><img src="mp-letter.jpg" width="1200" height="885" alt="An opened letter: The Word That Vanished" loading="lazy"></div>
+          <figcaption><b>What happens.</b> The letter tells you how your choice played out.</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame"><img src="mp-science.jpg" width="1200" height="885" alt="The back of the letter explaining the science, with a source" loading="lazy"></div>
+          <figcaption><b>The science behind it.</b> Turn it over for what is really going on, with a source.</figcaption>
+        </figure>
+        <figure class="shot wide">
+          <div class="frame"><img src="mp-collected.jpg" width="1600" height="1000" alt="The Collected letters screen, holding every letter opened so far" loading="lazy"></div>
+          <figcaption><b>Collected letters.</b> Every letter you open is saved here, so all the knowledge you gain stays in one place to revisit.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Made with AI</h2>
+      <p class="intro">Researched, designed, written and built with the GitHub Copilot app.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How to scale it up</h2>
+      <p class="intro">MenoPlay could become a module on Viva Learning, Microsoft’s learning platform: an awareness and empathy module that helps all of us understand perimenopause and menopause at the workplace, and over time makes work better for the women going through it.</p>
+      <figure class="shot" style="margin-top:40px">
+        <div class="frame"><img src="mp-future.jpg" width="1600" height="901" alt="Concept: MenoPlay as an Empathy and Awareness module for Menopause in Viva Learning" loading="lazy"></div>
+        <figcaption><b>Concept.</b> MenoPlay as a learning path in Viva Learning.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <h2>Impact</h2>
+      <p class="intro">Shortlisted to put up a stall on the Hackathon display day.</p>
+      <div class="stats" style="margin-top:40px">
+        <div><strong>100+</strong><span>people visited our stall</span></div>
+        <div><strong>80%+</strong><span>weren’t aware of perimenopause, and walked out knowing about it</span></div>
+        <div><strong>40+</strong><span>women played the game</span></div>
+      </div>
+      <figure class="shot" style="margin-top:56px">
+        <div class="frame stall"><img src="mp-stall.jpg" width="1280" height="959" alt="The MenoPlay stall, Booth 60 at the Science Fair in Noida, with the tree-of-life map, Madhubani plates, letters and a feedback wall" loading="lazy"><img src="mp-stall-team.jpg" width="960" height="1280" alt="Two of the MenoPlay team at the stall" loading="lazy"></div>
+        <figcaption><b>Our stall at the Science Fair, Microsoft Noida.</b> The tree-of-life map, the letters and a wall for visitors to sketch their feedback.</figcaption>
+      </figure>
+      <div class="split feedback" style="margin-top:72px">
+        <div>
+          <h3>What visitors said</h3>
+          <p class="intro">Notes people left on our feedback wall after hearing the story and playing the game.</p>
+          <ul class="said">
+            <li>Much needed for awareness! Love the game &amp; the info provided.</li>
+            <li>Different idea that can create wider impact on society.</li>
+            <li>Creative one &amp; different from others, with a unique idea.</li>
+            <li>Learnt a new thing today.</li>
+            <li>Nice &amp; interactive project.</li>
+            <li>Good one, make it happen.</li>
+          </ul>
+        </div>
+        <figure class="shot">
+          <div class="frame"><img src="mp-feedback.jpg" width="478" height="770" alt="The 'Sketch your feedback' wall at the stall, with handwritten notes and doodles from visitors" loading="lazy"></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap foot"><a href="index.html#design-title">← Back to all projects</a></div>
+</main>
+</body>
+</html>

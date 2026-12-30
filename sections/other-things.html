@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview — I do 20 other things</title>
+<style>
+  /* Copied from index.html so the preview matches the live page */
+  * { box-sizing: border-box }
+  :root { --paper: #ffffff; --ink: #3f3e3e; --muted: rgba(63, 62, 62, .55); --line: rgba(0, 0, 0, .15); --wash: rgba(0, 0, 0, .05) }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif }
+  a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line) }
+  button { color: inherit; font: inherit; text-transform: inherit; cursor: pointer }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 12px }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 16px; padding: 12px clamp(20px, 5vw, 72px); border-bottom: 1px solid var(--line); background: var(--paper); text-transform: none }
+  .controls p { margin: 0 auto 0 0; color: var(--muted); font-size: 13px }
+  .pill { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 24px; background: transparent; white-space: nowrap }
+  .pill[aria-pressed=true], .pill:hover { background: var(--wash) }
+  .page { position: relative; width: 100%; margin: 0; padding: 2.4em clamp(20px, 5vw, 72px) 3em; background: var(--paper); overflow: hidden; container-type: inline-size }
+  .page.phone { max-width: 390px; margin: 18px auto 40px; padding-inline: 22px; outline: 1px solid var(--line); border-radius: 12px }
+  h2 { margin: 0; font-weight: 400; font-size: clamp(32px, 4.6cqw, 52px); line-height: 1.05; letter-spacing: -.015em }
+  section { position: relative; margin-bottom: 5.5em }
+  .tile { position: relative; overflow: hidden; border-radius: 12px; background: var(--wash) }
+  .tile span { position: absolute; left: 14px; bottom: 11px; color: rgba(40, 40, 40, .55); font-size: 12px }
+  .row-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 1.15em }
+  .t1 { background: linear-gradient(145deg, #e7dccb, #cdbfa7) }
+  .t2 { background: linear-gradient(180deg, #e9d8cd, #b9cbd0) }
+  .t3 { background: linear-gradient(150deg, #d4dfc8, #9db18c) }
+  .t4 { background: linear-gradient(165deg, #dfdae6, #b9b4c8) }
+  .preview-stub { color: var(--muted) }
+  footer { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; overflow: hidden; padding: 2.4em; border-radius: 12px; background: var(--wash) }
+  footer h2 { position: relative; z-index: 1 }
+  address { position: relative; z-index: 1; display: grid; gap: 6px; font-style: normal; font-size: 22px }
+
+  /* New section: "I do 20 other things" (this block goes into index.html) */
+  .others { container-type: inline-size }
+  .others-collage { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: calc((100cqw - 60px) / 7); grid-auto-flow: dense; gap: 10px }
+  .others-collage img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; background: var(--wash) }
+  .others-collage .wide { grid-column: span 2 }
+
+  .others-cursor { position: fixed; left: 0; top: 0; z-index: 10; display: flex; align-items: flex-start; pointer-events: none; opacity: 0; transition: opacity .15s }
+  .others-cursor.on { opacity: 1 }
+  .others-cursor.flip { flex-direction: row-reverse }
+  .others-cursor.flip svg { transform: scaleX(-1) }
+  .others-cursor.flip span { margin: 14px -2px 0 0 }
+  .others-cursor svg { width: 18px; height: 18px; flex: none }
+  .others-cursor span { margin: 14px 0 0 -2px; padding: 4px 9px; border-radius: 6px; background: #111; color: #fff; font-size: 13px; line-height: 1.3; white-space: nowrap }
+  @media (hover: hover) { .others-collage img[data-label] { cursor: none } }
+
+  @container (max-width: 640px) {
+    section { margin-bottom: 4.2em }
+    .row-head { align-items: start; flex-direction: column; gap: 12px }
+    footer { padding: 1.6em }
+    .others-collage { grid-template-columns: repeat(3, 1fr); grid-auto-rows: calc((100cqw - 12px) / 3); gap: 6px }
+    .others-collage img { border-radius: 10px }
+  }
+</style>
+</head>
+<body>
+<header class="controls">
+  <p>Preview only. This section will sit after Photography on the live page.</p>
+  <button class="pill" id="size" type="button" aria-pressed="false">Phone width</button>
+</header>
+
+<main class="page" id="page">
+  <section class="preview-stub" aria-label="Placement marker">
+    <p>↑ The “I photograph” section sits here on the live page</p>
+  </section>
+
+  <section class="others" aria-labelledby="others-title">
+    <div class="row-head"><div><h2 id="others-title">I do 20 other things</h2></div></div>
+    <div class="others-collage" role="group" aria-label="Photos of things I do">
+      <img src="../other-things-1.jpg" data-label="I dance" alt="Aditi performing a classical dance duet on stage" width="670" height="720" loading="lazy" style="object-position: 50% 40%">
+      <img src="../other-things-2.jpg" data-label="I travel" alt="Aditi jumping on a mountain trail with snowy peaks behind" width="540" height="720" loading="lazy" style="object-position: 50% 72%">
+      <img class="wide" src="../other-things-14.jpg" data-label="I sketch" alt="Aditi holding up her ink sketch of a domed tomb in a park" width="720" height="540" loading="lazy" style="object-position: 50% 78%">
+      <img src="../other-things-4.jpg" data-label="I do acro yoga" alt="Aditi doing acro yoga with a partner in a park" width="509" height="720" loading="lazy" style="object-position: 50% 55%">
+      <img src="../other-things-5.jpg" data-label="I slackline" alt="Aditi holding slackline straps in a park" width="540" height="720" loading="lazy" style="object-position: 50% 35%">
+      <img src="../other-things-6.jpg" data-label="I do aerial yoga" alt="Aditi upside down in an aerial yoga hammock" width="324" height="720" loading="lazy" style="object-position: 50% 45%">
+      <img src="../other-things-7.jpg" data-label="I balance on a slackline" alt="Aditi slacklining under a tree at night" width="540" height="720" loading="lazy" style="object-position: 50% 65%">
+      <img src="../other-things-8.jpg" data-label="I run" alt="Aditi after finishing the Decathlon 10K run in Delhi" width="404" height="720" loading="lazy" style="object-position: 50% 75%">
+      <img class="wide" src="../other-things-9.jpg" data-label="I practice yoga" alt="Aditi in a wheel pose on a beach" width="540" height="720" loading="lazy" style="object-position: 50% 66%">
+      <img class="wide" src="../other-things-10.jpg" data-label="I conduct heritage walks" alt="Aditi talking with a group on a heritage walk" width="720" height="480" loading="lazy" style="object-position: 50% 40%">
+      <img src="../other-things-11.jpg" data-label="I geek out on architecture" alt="Aditi pointing out buildings on an old city street" width="480" height="720" loading="lazy" style="object-position: 50% 55%">
+      <img src="../other-things-12.jpg" data-label="I go to art galleries and museums" alt="Aditi looking at a Picasso painting in a museum" width="541" height="720" loading="lazy" style="object-position: 50% 40%">
+      <img src="../other-things-13.jpg" data-label="I cycle" alt="Aditi holding a bicycle overhead on railway tracks at sunset" width="539" height="720" loading="lazy" style="object-position: 50% 45%">
+      <img class="wide" src="../other-things-3.jpg" data-label="I do headstands" alt="Aditi in a headstand on the grass by a lake" width="720" height="405" loading="lazy" style="object-position: 50% 100%">
+      <img class="wide" src="../other-things-15.jpg" data-label="I go for treks and hikes" alt="Aditi in a rain poncho on a mountain trek" width="720" height="540" loading="lazy" style="object-position: 50% 72%">
+      <img src="../other-things-16.jpg" data-label="I swim" alt="Aditi swimming in a lake surrounded by green hills" width="540" height="720" loading="lazy" style="object-position: 50% 55%">
+    </div>
+  </section>
+
+  <footer aria-labelledby="contact-title">
+    <h2 id="contact-title">Don’t be a stranger, come say hi!</h2>
+    <address><a href="mailto:aditi.bhatt1306@gmail.com">aditi.bhatt1306@gmail.com</a><a href="tel:+917060334165">+91 70603 34165</a></address>
+  </footer>
+</main>
+<div class="others-cursor" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2 1.5 16 8 9.4 9.6 6.6 16z" fill="#111" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span></span></div>
+<script>
+  (() => {
+    const cursor = document.querySelector('.others-cursor');
+    const text = cursor.querySelector('span');
+    document.querySelectorAll('.others-collage img[data-label]').forEach(img => {
+      img.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse') return;
+        text.textContent = img.dataset.label;
+        const flip = event.clientX + cursor.offsetWidth > innerWidth - 8 ? cursor.offsetWidth - 2 : 0;
+        cursor.classList.toggle('flip', flip > 0);
+        cursor.style.transform = `translate(${event.clientX - flip}px, ${event.clientY}px)`;
+        cursor.classList.add('on');
+      });
+      img.addEventListener('pointerleave', () => cursor.classList.remove('on'));
+    });
+  })();
+</script>
+
+<script>
+  document.querySelector('#size').addEventListener('click', event => {
+    const narrow = document.querySelector('#page').classList.toggle('phone');
+    event.currentTarget.setAttribute('aria-pressed', String(narrow));
+  });
+</script>
+</body>
+</html>
