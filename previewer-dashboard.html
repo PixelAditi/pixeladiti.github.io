@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previewer bug dashboard — Aditi Bhatt</title>
+<style>
+  * { box-sizing: border-box }
+  :root { --paper: #ffffff; --ink: #3f3e3e; --muted: rgba(63, 62, 62, .6); --line: rgba(0, 0, 0, .12); --wash: rgba(0, 0, 0, .05); --accent: #0f6cbd; --tint: #ebf3fc; --chip: #d6e8fa }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif }
+  a { color: inherit; text-decoration: none }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 12px }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 64px) }
+  .band { padding: clamp(56px, 8vw, 96px) 0 }
+  .tint { background: var(--tint) }
+  .back { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; padding: 6px 14px 6px 10px; border: 1px solid var(--line); border-radius: 24px; font-size: 15px }
+  .back:hover { background: var(--wash) }
+  .back svg { width: 16px; height: 16px }
+  .logo { display: block; height: 30px; width: auto; margin-bottom: 36px }
+  .label { margin: 0 0 14px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase }
+  h1 { max-width: 20ch; margin: 0; font-weight: 600; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -.02em }
+  h2 { margin: 0 0 18px; font-weight: 600; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; letter-spacing: -.01em }
+  p { margin: 0 }
+  .intro { max-width: 52ch; color: var(--muted); font-size: 18px }
+  .meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(48px, 7vw, 80px) }
+  .meta ul { margin: 0; padding: 0; list-style: none }
+  .meta li { margin-bottom: 6px; font-size: 16px }
+  .quote { position: relative; max-width: 60ch; padding-left: 4px; font-size: clamp(20px, 2.4vw, 26px); font-style: italic; line-height: 1.45 }
+  .quote::before { content: "“"; display: block; height: .55em; color: var(--accent); font: 700 84px/1 Georgia, serif; font-style: normal }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; padding: 0; list-style: none }
+  .flow li { padding: 12px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: 16px }
+  .flow li.on { border-color: var(--accent); background: var(--accent); color: #fff }
+  .flow .arrow { width: 48px; height: 1px; padding: 0; border: 0; background: var(--line); position: relative; border-radius: 0 }
+  .flow .arrow::after { content: ""; position: absolute; right: 0; top: -4px; border: 4.5px solid transparent; border-left: 7px solid rgba(0, 0, 0, .25); border-right: 0 }
+  .boxes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+  .box { padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px }
+  .box b { display: block; margin-bottom: 4px; font-size: 17px; font-weight: 600 }
+  .box span { color: var(--muted) }
+  .panel { padding: clamp(32px, 5vw, 48px); border-radius: 20px; background: var(--tint) }
+  .combo { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; margin-top: 40px }
+  .combo .set { flex: 1 1 200px; padding: 20px 24px; border-radius: 12px; background: var(--tint) }
+  .combo .set p { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase }
+  .combo .set span { display: inline-block; margin: 0 6px 8px 0; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; background: #fff }
+  .combo .x, .combo .eq { align-self: center; font-size: 26px; color: var(--muted) }
+  .combo .total { flex: 0 1 170px; display: flex; flex-direction: column; justify-content: center; padding: 20px 24px; border-radius: 12px; background: var(--accent); color: #fff }
+  .combo .total b { font-size: 44px; line-height: 1; font-weight: 600 }
+  .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+  .steps li { padding: 24px; border-radius: 12px; background: #fff; color: var(--muted) }
+  .steps li span { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-bottom: 14px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 600 }
+  .steps li b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 17px; font-weight: 600 }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px }
+  .chips div { flex: 1 1 220px; padding: 20px 24px; border-radius: 12px; background: var(--paper) }
+  .chips b { font-weight: 600; letter-spacing: .02em; text-transform: uppercase; font-size: 14px }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 8px }
+  .stats strong { display: block; color: var(--accent); font-size: clamp(36px, 5vw, 52px); font-weight: 600; line-height: 1 }
+  .stats span { display: block; margin-top: 10px; color: var(--muted) }
+  .story { max-width: 60ch; margin-top: 48px; font-size: clamp(18px, 2vw, 22px); line-height: 1.5 }
+  .scale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; padding: 0; list-style: none }
+  .scale li { position: relative; padding: 24px; border: 1px solid var(--line); border-radius: 12px }
+  .scale li.now { border-color: var(--accent); background: var(--tint) }
+  .scale .step { display: block; margin-bottom: 12px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase }
+  .scale strong { display: block; font-size: clamp(30px, 4vw, 40px); font-weight: 600; line-height: 1 }
+  .scale strong + span { display: block; margin-top: 8px; color: var(--muted) }
+  .shot { margin: 0 }
+  .shot .frame { padding: clamp(14px, 2.4vw, 28px); border-radius: 20px; background: var(--tint) }
+  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(15, 60, 110, .10) }
+  .shot figcaption { margin-top: 14px; color: var(--muted); font-size: 15px }
+  .shot figcaption b { color: var(--ink); font-weight: 600 }
+  .hero-shot { margin-top: clamp(48px, 7vw, 80px) }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 40px) 24px; margin-top: 8px }
+  .shots .wide { grid-column: 1 / -1 }
+  .wrap.foot { padding-top: 56px; padding-bottom: 72px }
+  .foot a { border-bottom: 1px solid var(--line) }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none }
+  .tags li { padding: 8px 14px; border-radius: 8px; background: var(--paper); font: 500 15px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace }
+  .tags li.main { background: var(--accent); color: #fff }
+  .scale p { margin-top: 10px; color: var(--muted); font-size: 15px }
+  .chips div { flex-basis: 40% }
+  @media (max-width: 720px) {
+    .combo { flex-direction: column; gap: 8px } .combo .set, .combo .total { flex-basis: auto } .combo .x, .combo .eq { text-align: center }
+    .meta, .split, .boxes, .stats, .scale, .shots, .steps { grid-template-columns: 1fr }
+    .meta { gap: 24px }
+    .flow .arrow { width: 20px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <a class="back" href="index.html#design-title" aria-label="Back to home">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+      Home
+    </a>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <img class="logo" src="microsoft-logo.png" alt="Microsoft">
+      <p class="label">Previewer bug dashboard</p>
+      <h1>One view of craft quality across every Previewer hub</h1>
+      <div class="meta">
+        <div><p class="label">My role</p><ul><li>Brainstorming &amp; ideation</li><li>Designed &amp; built the dashboard</li><li>Set up the Azure DevOps sync</li></ul></div>
+        <div><p class="label">Team</p><ul><li>Solo project</li><li>Feedback from the Previewer design, PM &amp; engineering teams</li></ul></div>
+        <div><p class="label">Built with</p><ul><li>GitHub Copilot app</li><li>Azure DevOps</li></ul></div>
+      </div>
+      <figure class="shot hero-shot">
+        <div class="frame"><img src="pbd-home.jpg" width="1600" height="1626" alt="WXP Previewer Craft dashboard: bug summary by status, breakdowns by hub and by app, and the bugs assigned to Aditi, each linking to Azure DevOps"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <p class="quote">Our craft bugs lived in many places, so nobody could see the full picture. I built one place to see them all.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>The challenge</h2>
+      <p class="intro">Previewer is a complicated surface. It isn’t one app. It’s every Word, Excel and PowerPoint file, opened inside four different hubs, on Android, iPhone and iPad.</p>
+      <div class="combo" aria-label="4 hubs times 3 apps times 3 platforms equals 36 combinations">
+        <div class="set"><p>4 hubs</p><span>M365</span><span>Outlook</span><span>Teams</span><span>OneDrive</span></div>
+        <div class="x" aria-hidden="true">×</div>
+        <div class="set"><p>3 apps</p><span>Word</span><span>Excel</span><span>PowerPoint</span></div>
+        <div class="x" aria-hidden="true">×</div>
+        <div class="set"><p>3 platforms</p><span>Android</span><span>iPhone</span><span>iPad</span></div>
+        <div class="eq" aria-hidden="true">=</div>
+        <div class="total"><b>36</b><span>combinations to keep in shape</span></div>
+      </div>
+      <div class="boxes" style="margin-top:40px">
+        <div class="box"><b>Every hub is different</b><span>Each hub has its own features and its own quirks.</span></div>
+        <div class="box"><b>Every file is different</b><span>A document, a spreadsheet and a deck each behave in their own way.</span></div>
+        <div class="box"><b>Every team works differently</b><span>Each hub and app has its own stakeholders, its own way of logging and fixing bugs, and its own Azure DevOps boards.</span></div>
+        <div class="box"><b>No complete picture</b><span>No one in the Previewer team had ever brought all these bugs together in one place.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>From planning to product</h2>
+      <p class="intro">Before building, I mapped it out in Figma: which area paths and tags existed, who owned them, and what the dashboard should answer first. Feedback from the team shaped a few early decisions.</p>
+      <div class="boxes" style="margin-top:40px">
+        <div class="box"><b>From logging to tracking</b><span>The first idea was a tool to log bugs. But better tools for logging came along, and the real problem in Previewers was tracking them. So the focus moved to tracking.</span></div>
+        <div class="box"><b>Hub first</b><span>Hub became the main filter, then platform, then file type.</span></div>
+        <div class="box"><b>Call out what’s urgent</b><span>Open P0 and P1 bugs get their own number, right at the top.</span></div>
+        <div class="box"><b>Status that travels</b><span>A summary email for stakeholders, which can be narrowed to one hub or one app.</span></div>
+      </div>
+      <div class="shots" style="margin-top:48px">
+        <figure class="shot">
+          <div class="frame"><img src="pbd-structure.jpg" width="842" height="850" alt="Early wireframe of the dashboard structure: overall health, then status by hub, then status by app" loading="lazy"></div>
+          <figcaption><b>The structure.</b> Three zones: overall health, by hub, and by app.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Why a dashboard?</h2>
+      <p class="intro">Tracking craft quality meant hunting across many queries, so I built one place that pulls every Previewer bug together.</p>
+      <div class="boxes" style="margin-top:40px">
+        <div class="box"><b>Many sources</b><span>Bugs sat across 2 Azure DevOps orgs and several projects and area paths.</span></div>
+        <div class="box"><b>Inconsistent tags</b><span>Some hubs tagged their bugs, some didn’t, so bugs slipped through.</span></div>
+        <div class="box"><b>Noise</b><span>Craft bugs were mixed in with telemetry, security and performance work.</span></div>
+        <div class="box"><b>No shared status</b><span>There was no single number for how craft quality was doing.</span></div>
+      </div>
+      <div style="margin-top:48px">
+        <p class="label">How it works</p>
+        <ul class="flow" aria-label="Azure DevOps, sync, dashboard, email to teams">
+          <li>Azure DevOps</li><li class="arrow" aria-hidden="true"></li>
+          <li>Sync helper</li><li class="arrow" aria-hidden="true"></li>
+          <li>Dashboard</li><li class="arrow" aria-hidden="true"></li>
+          <li class="on">Email to teams</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel">
+        <h2>What it does</h2>
+        <div class="chips">
+          <div><b>Status at a glance</b><br>New, active, resolved and closed bugs, with open and P0/P1 counts</div>
+          <div><b>Filter</b><br>By platform (iOS, Android, iPad), by time, by hub and by app</div>
+          <div><b>Your bugs</b><br>Everyone sees the bugs assigned to them in one place, each linking straight to its Azure DevOps item</div>
+          <div><b>Share</b><br>Turn the current view into a ready-to-send Outlook email, for app and shared newsletters</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <p class="label">Highlight</p>
+      <h2>Email the status, in one click</h2>
+      <p class="intro">Sharing bug status used to mean screenshots, copy-paste and formatting. Now the dashboard writes the report for you.</p>
+      <ol class="steps" aria-label="How emailing the status works">
+        <li><span>1</span><b>Set your filters</b>Pick the time, platform, hub or app you want to report on.</li>
+        <li><span>2</span><b>Click “Email the status”</b>The filtered view opens as a ready, formatted report in an Outlook draft.</li>
+        <li><span>3</span><b>Hit send</b>That’s it. The whole report is ready for stakeholders and app or shared newsletters.</li>
+      </ol>
+      <figure class="shot wide" style="margin-top:40px">
+        <div class="frame"><img src="pbd-email.jpg" width="1600" height="808" alt="The status email: total, open, P0/P1 and closed counts, with tables by status, hub and app" loading="lazy"></div>
+        <figcaption><b>The report, ready to send.</b> Totals, open and P0/P1 counts, and breakdowns by status, hub and app, with the applied filters at the top.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>A look inside</h2>
+      <div class="shots">
+        <figure class="shot wide">
+          <div class="frame"><img src="pbd-dark.jpg" width="1600" height="983" alt="The dashboard in dark mode" loading="lazy"></div>
+          <figcaption><b>Dark mode.</b> An accessible dark theme, built on the same minimal visual system.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Keeping every bug in view</h2>
+      <p class="intro">A dashboard is only as good as its data. Previewer bugs live under many area paths, so the dashboard needed to know about all of them.</p>
+      <div class="shots" style="margin-top:40px;align-items:center">
+        <figure class="shot">
+          <div class="frame"><img src="pbd-areapaths.jpg" width="1078" height="2000" alt="The area paths panel: every Previewer area path synced from Azure DevOps, with hub, org, project and tags, and a form to add a new path" loading="lazy"></div>
+        </figure>
+        <div>
+          <p class="label">View &amp; add area paths</p>
+          <h3 style="margin:0 0 12px;font-size:24px;font-weight:600;line-height:1.3">Every area path, in one place</h3>
+          <p style="margin:0;color:var(--muted);font-size:17px">Previewer bugs are filed under many Azure DevOps area paths, across orgs and projects. The dashboard keeps a list of all of them, with their hub and tags. When a team starts filing bugs somewhere new, anyone can add that area path here, and its bugs are tracked from the next sync.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap">
+      <p class="label">Impact</p>
+      <div class="stats">
+        <div><strong>580+</strong><span>bugs synced from Azure DevOps</span></div>
+        <div><strong>4</strong><span>hubs: M365, Outlook, Teams &amp; OneDrive</span></div>
+        <div><strong>3</strong><span>apps: Word, Excel &amp; PowerPoint</span></div>
+      </div>
+      <p class="story">For the first time, the Previewer team sees every hub’s craft bugs in one place, and can share status in one click, ready for app and shared newsletters.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Made with AI</h2>
+      <p class="intro">Designed, built and kept up to date with the GitHub Copilot app, from the Azure DevOps sync to the visual design.</p>
+    </div>
+  </section>
+
+  <div class="wrap foot"><a href="index.html#design-title">← Back to all projects</a></div>
+</main>
+</body>
+</html>
